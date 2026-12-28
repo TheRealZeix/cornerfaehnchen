@@ -82,3 +82,117 @@ about=function(){aboutBeforeNew();const b=$('#bildnachweise');if(b)b.insertAdjac
 const renderBeforeNew=render;
 render=function(){renderBeforeNew();let id=location.hash.split('/')[1];if(location.hash.startsWith('#text/')&&newProfileIds.includes(id))document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#spielerinnen'));};
 window.onhashchange=render;render();
+
+/* Einheitliche Porträts: Quellen im Rechercheanhang, Daten und Spielzüge visuell. */
+const researchMeta = new Map();
+const citationMarker = /\s*\[(?:\d+(?:\s*[,–—-]\s*\d+)*|[0-9]+\s*ff\.)\]/g;
+const cleanNarrative = t => String(t??'').replace(citationMarker,'').replace(/\s{2,}/g,' ').trim();
+function researchNote(a,t){if(!researchMeta.has(a))researchMeta.set(a,[]);const arr=researchMeta.get(a);if(!arr.includes(t))arr.push(t)}
+const beforeCleanSources=newSources;
+newSources=function(a){
+ const notes=researchMeta.get(a)||[], extra=a.items.flatMap(x=>x.source||[]);
+ const list=[...a.sources]; const seen=new Set(list.flatMap(x=>x.links));
+ for(const s of extra)if(!seen.has(s.url)){list.push({text:s.label,links:[s.url]});seen.add(s.url)}
+ const old=a.sources; a.sources=list;
+ let h=beforeCleanSources(a);a.sources=old;
+ if(notes.length)h=h.replace('</details>','<h3>Datengrundlage und Einordnung</h3><ul>'+notes.map(n=>'<li>'+nEsc(n)+'</li>').join('')+'</ul></details>');
+ return h;
+};
+const beforeCleanTable=newTable;
+function barComparison(rows){
+ const nums=rows.slice(1).map(r=>Number(r[2].replace(/[^\d]/g,''))),max=Math.ceil(Math.max(...nums)/100)*100;
+ return '<figure class="score-figure speed-comparison"><small>UEFA Women’s Champions League 2025/26</small><h3>Distanz über 19 km/h</h3><div class="speed-bars">'+rows.slice(1).map((r,i)=>'<div class="speed-row'+(r[0]==='Franziska Kett'?' focus':'')+'"><div class="speed-name"><b>'+nEsc(r[0])+'</b><span>'+nEsc(r[1])+'</span></div><div class="speed-track"><i style="width:'+100*nums[i]/max+'%"></i></div><b class="speed-number">'+nEsc(r[2])+'</b></div>').join('')+'</div><div class="speed-scale"><span>0 m</span><span>'+max.toLocaleString('de-CH')+' m</span></div><figcaption>Jeweiliger Spielhöchstwert der ausgewiesenen Spielerinnen in der K.-o.-Phase, ohne Verlängerung. Nicht die Höchstgeschwindigkeit oder die Saisonsumme.</figcaption></figure>';
+}
+newTable=function(rows){return rows[0][2]==='Distanz über 19 km/h'?barComparison(rows):beforeCleanTable(rows)};
+newBody=function(a){
+ return a.items.map(x=>{
+   if(x.kind==='heading')return '<h2>'+nEsc(cleanNarrative(x.text))+'</h2>';
+   if(x.kind==='table')return newTable(x.rows);
+   let t=cleanNarrative(x.text);
+   if(/^(Quelle[n]?:|Datenstand des jeweiligen|Datengrundlage:)/i.test(t)){researchNote(a,t);return ''}
+   if(/^Die offiziellen DFB-Meldungen dokumentieren/.test(t))return '';
+   return '<p>'+nEsc(t)+'</p>';
+ }).join('');
+};
+const alignBeforePolish=alignArticleTables;
+alignArticleTables=function(){
+ alignBeforePolish();
+ const numeric=/^(?:[−–—-]|[+-]?\d[\d’'.,]*(?:\s*(?:%|m|km\/h|min\.?|Minuten|Tore|Punkte|′|'|°))?(?:\s*[/:\-–]\s*\d[\d’'.,]*(?:\s*%)?)*)$/i;
+ document.querySelectorAll('.editorial table').forEach(table=>{
+  const rows=[...table.rows];if(rows.length<2)return;
+  [...rows[0].cells].forEach((h,i)=>{
+   const cells=rows.slice(1).map(r=>r.cells[i]).filter(Boolean),vals=cells.map(c=>c.textContent.trim()).filter(Boolean);
+   if(vals.length&&vals.every(v=>numeric.test(v))){h.dataset.align='right';cells.forEach(c=>c.dataset.align='right')}
+   else if(vals.length&&vals.filter(v=>numeric.test(v)).length>=Math.ceil(vals.length*.7)){h.dataset.align='center';cells.forEach(c=>{if(numeric.test(c.textContent.trim()))c.dataset.align='center'})}
+  });
+ });
+};
+const polishFlip=flip;
+flip=function(d){
+ polishFlip(d);const id=albumCards[card]?.id;
+ const img=$('#player img');if(!img)return;
+ img.dataset.player=id;
+ if(editorialNew[id]){
+  const b=$('#bio');b.querySelectorAll('a[href="#text/Minge"], a[href="#text/Wunschkader"]').forEach(a=>{if(a.textContent.includes('Zum Porträt Janina Minge')||a.textContent.includes('Zum DFB-Wunschkader')){const prev=a.previousElementSibling;if(prev?.tagName==='BR')prev.remove();a.remove()}});
+ }
+};
+function keyScene(title,panels,caption){
+ return '<figure class="tactic-figure"><div class="tactic-heading"><small>Schlüsselaktion</small><h3>'+title+'</h3></div><div class="tactic-panels">'+panels+'</div><div class="tactic-legend"><span><i class="legend-dot"></i> eigene Spielerinnen</span><span><i class="legend-opponent"></i> Gegenspielerinnen</span><span><i class="legend-line"></i> Ballweg</span><span><i class="legend-run"></i> Laufweg</span></div><figcaption>KI-unterstützte, schematische Visualisierung · '+caption+' · keine Trackingdaten.</figcaption></figure>';
+}
+const oldAddTactics=addNewTactics;
+addNewTactics=function(id){
+ oldAddTactics(id);
+ if(id==='Kett'){
+  const match=pitch('kettgoal','Bühl bedient Harder, Kett rückt zum Abschluss nach',player(139,46,'Bühl')+player(290,44,'Harder')+player(190,130,'Kett')+player(263,77,'AV','defense')+player(300,137,'IV','defense')+pass('kettgoal',148,46,278,44)+pass('kettgoal',283,51,288,105)+run('kettgoal','M197 128Q247 122 287 109')+'<circle cx="290" cy="106" r="4" fill="#fff"/>'+pass('kettgoal',296,106,344,109));
+  afterText('Eine konkrete Szene liefert',keyScene('Nachrücken statt an der Seitenlinie bleiben',tacticPanel('25.04.2026 · 1:1','Bayern – Barcelona',match,'Bühl schickt Harder links in die Tiefe. Kett besetzt den Raum für die Rückgabe und erzielt den Ausgleich.'),'nach dem Spielbericht des FC Bayern'));
+  const p=[...main.querySelectorAll('.editorial > p')].find(e=>e.textContent.startsWith('Eine konkrete Szene liefert'));
+  if(p)p.textContent='Im Halbfinal-Hinspiel gegen Barcelona am 25. April 2026 zeigte Kett ihren offensiven Wert als nachrückende Linksverteidigerin. Sie glich aus, sah später nach einem Griff an Salma Paralluelos Zopf Rot.';
+ }else if(id==='Minge'){
+  const a=pitch('minge6','Minge im Mittelfeld vor der Abwehr',player(103,74,'IV')+player(103,146,'IV')+player(177,108,'Minge')+player(209,56,'ZM')+player(219,151,'ZM')+player(246,108,'Gegnerin','defense')+run('minge6','M181 105L224 106')+pass('minge6',112,78,169,103));
+  const b=pitch('minge4','Minge rückt nach Platzverweis in die Innenverteidigung',player(90,50,'LV')+player(90,90,'IV')+player(90,130,'Minge')+player(90,178,'RV')+player(164,80,'ZM')+player(164,138,'ZM')+player(243,45,'LF')+player(243,109,'ST')+player(243,174,'RF')+player(202,124,'Gegnerin','defense'));
+  afterText('Das Viertelfinale gegen Frankreich',keyScene('Minge – zwischen Mittelfeld und Abwehr',tacticPanel('VOR DEM PLATZVERWEIS','Aus dem Zentrum',a,'Minge beginnt im Mittelfeld.')+tacticPanel('NACH DEM PLATZVERWEIS','4-2-3 in Unterzahl',b,'Sie wechselt zurück in die Innenverteidigung. Das Team bekommt eine neue Struktur.'),'EM-Viertelfinal 2025, Frankreich – Deutschland; Ordnungen abstrahiert'));
+
+ }else if(id==='Schertenleib'){
+  const a=pitch('sydlate','Spätes Nachrücken aus dem offensiven Mittelfeld',player(120,110,'ZM')+player(194,128,'Sydney')+player(272,46,'Flügel')+player(300,110,'Spitze')+player(270,98,'IV','defense')+player(270,155,'IV','defense')+pass('sydlate',128,107,263,48)+run('sydlate','M201 126Q244 123 286 143')+pass('sydlate',278,50,286,135));
+  const b=pitch('sydright','Rechtsverteidigung als andere Ausgangsposition',player(109,164,'Sydney')+player(107,115,'IV')+player(179,115,'ZM')+player(242,176,'RF')+player(269,123,'Gegnerin','defense')+pass('sydright',115,158,232,174)+run('sydright','M116 165L169 169'));
+  afterText('Barcelona beschreibt',tacticalConcept('Zwei unterschiedliche Ausgangspositionen',tacticPanel('OFFENSIVES MITTELFELD','Spät in den Strafraum',a,'Aus dem Rückraum startet sie hinter der gegnerischen Abwehr.')+tacticPanel('RECHTSVERTEIDIGUNG','Von hinten aufbauen',b,'Als Aussenverteidigerin bietet sie Anspielstationen auf der rechten Seite und sichert die Breite.')));
+ }
+};
+for (const id of newProfileIds) editorialNew[id].photo[5]+=' Für die Sammelkarte wird ein engerer Bildausschnitt angezeigt.';
+const storyBeforePolish=story;
+story=function(id){
+ storyBeforePolish(id);
+ const art=main.querySelector('.editorial');if(!art)return;
+ if(newProfileIds.includes(id)){
+   const hr=art.querySelector(':scope > hr:last-of-type');if(hr){let n=hr;while(n){const next=n.nextSibling;n.remove();n=next}}
+   if(id==='Minge'){
+    const details=art.querySelector('details.research ol');if(details&&!details.textContent.includes('UEFA: EM-Viertelfinal'))details.insertAdjacentHTML('beforeend','<li>UEFA: EM-Viertelfinal 2025 – taktischer Wechsel nach dem Platzverweis. '+ref('https://www.uefa.com/womenseuro/news/029b-1e46d02519c6-872433050dba-1000--france-1-1-germany-aet-5-6-pens-highlights-ann-katrin-berge/','Spielbericht')+'</li>')
+   }
+ }
+ if(id==='Sina'){
+  const a=pitch('sinaten','Hängende Spitze: Pass oder Lauf hinter die Abwehr',player(108,104,'ZM')+player(175,112,'Sina')+player(285,107,'Spitze')+player(246,68,'IV','defense')+player(246,151,'IV','defense')+pass('sinaten',117,104,166,110)+pass('sinaten',184,111,275,108)+run('sinaten','M178 120Q212 147 284 142'));
+  afterText('Ich sehe sie am liebsten',tacticalConcept('Hauswirth als hängende Spitze',tacticPanel('MEINE EINSCHÄTZUNG','Zwischen den Linien',a,'Nach dem Ballgewinn bietet sie den letzten Pass oder rückt selbst in den Strafraum nach.')));
+ }
+
+ if(id==='Chantal'||id==='Flanke'){
+ const scene=art.querySelector('#zweiter-pfosten'); if(scene){
+ const a=pitch('wyserfar','Flanke auf den zweiten Pfosten',player(250,177,'Wyser')+player(275,115,'Spitze')+player(228,44,'2. Pfosten')+player(298,126,'IV','defense')+player(308,79,'IV','defense')+run('wyserfar','M236 47L309 68')+pass('wyserfar',258,170,309,68));
+ scene.innerHTML=tacticalConcept('Der zweite Pfosten',tacticPanel('MEINE EINSCHÄTZUNG','Zwei Anspielstationen',a,'Eine Spielerin bietet sich in der Mitte an, die andere läuft zum zweiten Pfosten.'));
+ }}
+ if(id==='Potsi'){
+  const a=pitch('potsiright','Potsi setzt sich rechts durch und legt zurück',player(180,175,'Potsi')+player(224,159,'AV','defense')+player(267,107,'Gmeineder')+run('potsiright','M188 175Q243 185 300 160')+pass('potsiright',296,156,274,115));
+  const b=pitch('potsileft','Potsi zieht über links und schliesst ins lange Eck ab',player(176,45,'Potsi')+player(222,56,'Weerelts','defense')+run('potsileft','M184 46Q231 34 288 72')+pass('potsileft',295,75,344,126));
+  const p=[...art.querySelectorAll(':scope > p')].find(e=>e.textContent.startsWith('Beim ersten zieht sie rechts'));
+  if(p){p.textContent='Beim 2:0 der U19 gegen die Niederlande bereitete sie die Führung rechts vor und erzielte den zweiten Treffer über links.';p.insertAdjacentHTML('afterend',keyScene('Zwei Seiten, zwei Lösungen',tacticPanel('27. MIN · 1:0','Vorlage über rechts',a,'Potsi legt für Marie Gmeineder zurück.')+tacticPanel('88. MIN · 2:0','Abschluss über links',b,'Sie setzt sich durch und trifft mit links ins lange Eck.'),'DFB-Spielbericht, 04.12.2026; Positionen illustrativ'))}
+ }
+ // Alle Porträts behalten ihren Quellenanhang. Quellenlinks in Diagrammen werden dort gesammelt.
+ if(albumCards.some(c=>c.id===id)){
+  const research=art.querySelector('details.research');
+  if(research){
+   const links=[...art.querySelectorAll('figure:not(.editorial-photo):not(.photo-gallery figure) figcaption a, :scope > p .inline-refs a')];
+   for(const a of links){if(![...research.querySelectorAll('a')].some(b=>b.href===a.href)){const p=document.createElement('p');p.append(a.cloneNode(true));research.append(p)}a.replaceWith(document.createTextNode(a.textContent))}
+  }
+ }
+ alignArticleTables();
+};
+window.onhashchange=render;render();
