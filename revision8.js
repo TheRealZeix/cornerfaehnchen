@@ -118,7 +118,22 @@ const reportHeroes={
  Schertenleib:['schertenleib-warmup','Sydney Schertenleib mit Mitspielerinnen beim Aufwärmen vor Chelsea – Barcelona, 27. April 2025.','LHC88','End_of_warmup_2.png','by/4.0','Verkleinerte und in JPEG umgewandelte Webfassung.']
 };
 const revisedAbout=about;
-about=function(){revisedAbout();const b=$('#bildnachweise');if(b)b.insertAdjacentHTML('beforeend','<div class="external-photo-note"><h3>Weitere redaktionelle Spielfotos</h3>'+Object.values(reportHeroes).map(p=>'<p>'+nEsc(p[1])+' '+newCredit(p)+'</p>').join('')+'</div>')};
+about=function(){
+ revisedAbout();const b=$('#bildnachweise');if(!b)return;
+ b.insertAdjacentHTML('beforeend','<div class="external-photo-note"><h3>Weitere redaktionelle Spielfotos</h3>'+Object.values(reportHeroes).map(p=>'<p>'+nEsc(p[1])+' '+newCredit(p)+'</p>').join('')+'</div>');
+ const blocks=[...b.querySelectorAll('.external-photo-note')];if(!blocks.length)return;
+ const entries=[];
+ for(const block of blocks){
+  const heading=block.querySelector('h3')?.textContent||'';
+  for(const p of block.querySelectorAll('p')){
+   if(p.textContent.startsWith('Die jeweilige Lizenz gilt'))continue;
+   const label=heading.startsWith('Fremdbild:')?'<strong>'+nEsc(heading.replace('Fremdbild: ','').trim())+'</strong> · ':'';
+   entries.push('<li>'+label+p.innerHTML+'</li>');
+  }
+ }
+ blocks[0].insertAdjacentHTML('beforebegin','<div class="external-photo-note"><h3>Fremdbilder und Bildnachweise</h3><ul class="foreign-photo-list">'+entries.join('')+'</ul><p>Die jeweilige Lizenz gilt ausschliesslich für das betreffende Foto, nicht für die übrigen Inhalte von Cornerfähnchen.</p></div>');
+ blocks.forEach(block=>block.remove());
+};
 const storyWithCharts=story;
 story=function(id){
  storyWithCharts(id);
