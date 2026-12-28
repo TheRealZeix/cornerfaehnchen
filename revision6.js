@@ -40,6 +40,13 @@ function editorialSection(title, value, sources, className='') {
   }
   return section;
 }
+const designStudyLabels={
+  'dfb-2018-h':'Inoffizielle Designstudie 2018 – historischer Vergleich',
+  'dfb-2022-w':'Inoffizielle Designstudie 2022 – Frauen',
+  'dfb-2022-m':'Inoffizielle Designstudie 2022 – Männer',
+  'potsi':'Inoffizielle Designstudie – Kassandra Potsi'
+};
+const studyLabel = id => designStudyLabels[id] || 'Inoffizielle Designstudie';
 function explicitKitAlternatives(k) {
   const choices = editorialEntry(k).alternateDesigns;
   if (!Array.isArray(choices)) return [];
@@ -47,7 +54,7 @@ function explicitKitAlternatives(k) {
     const id = typeof choice === 'string' ? choice : choice?.id;
     const original = alternatives.find(a => a.id===id);
     if (!original) return [];
-    const label = typeof choice?.label === 'string' && choice.label.trim() ? choice.label.trim() : 'Alternativentwurf '+original.year;
+    const label = studyLabel(id);
     const note = typeof choice?.note === 'string' ? choice.note.trim() : '';
     return [{id,label,note,explicit:true}];
   }).filter((a,i,all)=>all.findIndex(b=>b.id===a.id)===i);
@@ -71,12 +78,13 @@ function kitAlternatives(k) {
     id:a.id, label:'Alternativentwurf '+a.year+' – Bezug noch offen',
     note:'Eigener Entwurf von '+a.year+'. Bezug zum konkreten Modell noch zu bestätigen.', explicit:false
   }));
-  return [...explicit,...agreed,...prior];
+  return [...explicit,...agreed,...prior].map(a=>({...a,label:studyLabel(a.id)+(a.explicit?"":" – Bezug offen")}));
 }
 function kitAlternateLink(k, relation) {
   const a=editorialEl('a','kit-alternate-link',relation.label+' ↗');a.href='#labor/'+relation.id;
   a.setAttribute('aria-label',relation.label+' im Designlabor ansehen');return a;
 }
+const editorElBadge = label => editorialEl('span','kit-design-badge',label);
 const gridBeforeEditorial = grid;
 grid = function(list) {
   const template = document.createElement('template');
@@ -86,10 +94,10 @@ grid = function(list) {
     if (!k) return;
     const relations = kitAlternatives(k);
     if (!relations.length) return;
-    const confirmed = relations.some(a=>a.explicit);
-    const badge = editorialEl('span','kit-design-badge',confirmed?'Designlabor · Alternativentwurf':'Designlabor · Bezug offen');
-    badge.title=relations.map(a=>a.label).join(', ');
-    card.append(badge);
+    relations.forEach(relation=>{
+      const badge=editorElBadge(relation.label);
+      card.append(badge);
+    });
   });
   return template.innerHTML;
 };
@@ -140,7 +148,7 @@ results = function() {
   if(!row)return;
   row.querySelectorAll('a[href^="#labor/"]').forEach(a=>{
     const id=a.getAttribute('href').split('/')[1], alt=alternatives.find(x=>x.id===id);
-    if(alt)a.textContent=alt.year+' · Alternativentwurf ↗';
+    if(alt)a.textContent=studyLabel(id)+' ↗';
   });
 };
 const designStudySources={
@@ -213,5 +221,58 @@ lab = function() {
     box.append(p);
   });
   article.append(box);
+};
+/* Unified terminology and owned match photographs; no changes to collection data. */
+const labBeforeLabels=lab;
+lab=function(){
+  labBeforeLabels();
+  const id=location.hash.split('/')[1];
+  const detail=main.querySelector('.concept-detail article');
+  if(detail){
+    const kicker=detail.querySelector('small');
+    if(kicker && designStudyLabels[id])kicker.textContent=studyLabel(id);
+  }
+  main.querySelectorAll('.design-tile[href^="#labor/"]').forEach(tile=>{
+    const id=tile.getAttribute('href').split('/')[1];
+    const kicker=tile.querySelector('.tile-copy small');
+    if(kicker)kicker.textContent=studyLabel(id);
+  });
+};
+function fixPotsiLinks(){
+  main.querySelectorAll('a[href="#labor/potsi"]').forEach(a=>{
+    if(a.matches('.design-tile'))return;
+    a.textContent=studyLabel('potsi')+' ↗';
+  });
+}
+const flipBeforeLabels=flip;
+flip=function(d){
+  flipBeforeLabels(d);fixPotsiLinks();
+  if(albumCards[card]?.id==='Sina'){
+    const bio=main.querySelector('#bio');
+    if(bio&&!bio.querySelector('a[href="#trikot/sg-w-26-h-pink"]')){
+      const link=editorialEl('a','more','Zum Pink-Ribbon-Heimtrikot von Sina Hauswirth ↗');
+      link.href='#trikot/sg-w-26-h-pink';bio.append(document.createElement('br'),link);
+    }
+  }
+};
+const storyBeforeEditorialPolish=story;
+story=function(n){
+  storyBeforeEditorialPolish(n);
+  if(n==='Sina'){
+    main.querySelectorAll('a[href="#trikot/sg-w-26-a"]').forEach(a=>{
+      a.href='#trikot/sg-w-26-h-pink';a.textContent='Zum Pink-Ribbon-Heimtrikot von Sina Hauswirth ↗';
+    });
+  }
+  if(n==='Potsi'){
+    fixPotsiLinks();
+    main.querySelector('.editorial-photo')?.classList.add('potsi-photo');
+  }
+  if(n==='FCSG'){
+    const figure=(img,alt,caption)=>fig(img,alt,caption+' · Foto: Lars Bärtschi');
+    const a=figure('fcsg-fcz-20261114-strafraum','Spielerinnen beider Teams im dicht besetzten Strafraum','FCSG – FC Zürich, Lidl Arena Wil, 14. November 2026. Viele Spielerinnen auf engem Raum.');
+    const b=figure('fcsg-fcz-20261114-torraum','Hoher Ball und Spielerinnen im Torraum','FCSG – FC Zürich, Lidl Arena Wil, 14. November 2026. Gedränge vor dem Tor. Keine Zuordnung zu einem bestimmten Treffer.');
+    afterText('Gegen Zürich in Wil',a);
+    afterText('Vom 3:3 ist mir vor allem',b);
+  }
 };
 window.onhashchange=render;render();

@@ -14,3 +14,8 @@
 
 /* Fotos auf langen Detailseiten oben mit der Überschrift ausrichten. */
 .split:has(.kit-redaktion){align-items:start}
+
+/* Keep the licensed Potsi photograph at its complete natural proportions. */
+.album-v4 .card.c2 img{aspect-ratio:1500/998;height:auto;object-fit:contain;background:transparent}
+.potsi-photo img{height:auto;max-height:none;aspect-ratio:1500/998;object-fit:contain;background:transparent}
+.design-tile .tile-copy small{white-space:normal;line-height:1.35}
