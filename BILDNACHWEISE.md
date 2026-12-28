@@ -25,3 +25,8 @@
 - **bilder/viktoria-hingst-commons.jpg** — Ariane Hingst (links) und Jennifer Zietz (rechts) bei der re:publica, 6. Juni 2023. Kein Spieltagsfoto. Foto: Steffen Prößdorf / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023-06-06_Event,_Konferenz,_re-publica_1DX_5824_by_Stepro.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Verkleinerte Webfassung. Lizenz gilt nur für dieses Foto.
 
 - **bilder/viktoria-stadion-commons.jpg** — Stadion Lichterfelde, Aufnahme vom 1. September 2012. Foto: Fridolin freudenfett (Peter Kuley) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lichterfelde_Stadion_Lichterfelde.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Verkleinerte Webfassung. Lizenz gilt nur für dieses Foto.
+
+### Zusätzliche redaktionelle Aufmacher (28.12.2026)
+- `bilder/kett-action.jpg`: [Franziska Kett / Lauren Davidson, DE–SCO 08.04.2025](https://commons.wikimedia.org/wiki/File:2025-04-08_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_Schottland_STP_2206.jpg), Steffen Prößdorf, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), verkleinert, nur redaktionelle Nutzung gemäss Akkreditierungshinweis.
+- `bilder/minge-action.jpg`: [Janina Minge, DE–AUT 25.02.2025](https://commons.wikimedia.org/wiki/File:2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0266.jpg), Steffen Prößdorf, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), verkleinert.
+- `bilder/schertenleib-warmup.jpg`: [End of warmup 2.png](https://commons.wikimedia.org/wiki/File:End_of_warmup_2.png), LHC88, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), verkleinert und in JPEG umgewandelt.
