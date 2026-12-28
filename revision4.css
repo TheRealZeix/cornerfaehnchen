@@ -42,3 +42,8 @@
 .privacy h1,.privacy a,.privacy p{overflow-wrap:anywhere}.privacy .more{white-space:normal;max-width:100%}
 
 .home-ai-label{position:absolute;top:10px;right:10px;font-size:11px;font-weight:650;background:#f7f1e5;color:#26352b;padding:4px 8px;border-radius:5px}
+/* Lizenzierter Bildnachweis unter der Sammelkarte, nicht im Kartenlink. */
+.album-v4 .card.c2 img{object-fit:contain;object-position:center;background:#3e1722}
+.album-photo-credit{font-size:12px;line-height:1.4;text-align:center;max-width:290px;margin:17px auto 0;color:#495d4e;overflow-wrap:anywhere}
+.album-photo-credit[hidden]{display:none}
+.album-photo-credit a{text-decoration:underline;text-underline-offset:2px}
