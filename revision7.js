@@ -196,3 +196,68 @@ story=function(id){
  alignArticleTables();
 };
 window.onhashchange=render;render();
+
+/* Karriere in Etappen – eine durchgehende, responsive Zeitleiste. */
+const careerSteps={
+ Sina:[
+ ['Mit 8','FC Sarina','Erste Schritte in Saanen bei den Jungs. Schon damals schulte sie den Abschluss mit beiden Füssen; ihr stärkerer Fuss ist rechts.'],
+ ['Bis 2023','BSC Young Boys','U17 am Flügel und im Sturm; in der U19 auch als Linksverteidigerin. Schweizer U19-Meisterin 2023.'],
+ ['2023/24','Thun Berner-Oberland','Erste AWSL-Saison, häufig rechts hinten. Drei Tore in der Auf- und Abstiegsrunde gegen Wil, Sion und Rapperswil-Jona.'],
+ ['Seit Juli 2024','FC St. Gallen','Fünf Tore in 18 Ligaspielen, darunter das entscheidende 1:0 gegen Zürich in der 82. Minute.']
+ ],
+ Chantal:[
+ ['2018','Schweizer U19','Anschlusstreffer als Rechtsverteidigerin beim 2:2 gegen Frankreich an der U19-EM.'],
+ ['2021','FC Luzern','Cupsieg gegen Zürich (2:0); in der Startelf.'],
+ ['2023','FC St. Gallen','Wechsel nach 137 Spielen für Luzern in der höchsten Schweizer Liga. Zunächst häufig am rechten Flügel, heute meist eine Reihe weiter hinten.']
+ ],
+ Potsi:[
+ ['2018','SGS Essen','Wechsel aus der Jugend des SC Velbert.'],
+ ['Jan. 2024','Bundesliga-Debüt','Am 29. Januar mit 16 Jahren gegen Wolfsburg.'],
+ ['Nov. 2025','Deutsche U19','Erster Einsatz für die U19 nach U15, U16 und U17.'],
+ ['Juli 2026','FC Bayern München','Wechsel nach 36 Bundesligaspielen für Essen; Vertrag bis Juni 2029.']
+ ],
+ Kett:[
+ ['2023','Deutsche U19','Siegtreffer in der Verlängerung des EM-Halbfinals.'],
+ ['Sommer 2024','FC Bayern München','Wechsel von der Offensive auf die Aussenverteidigung.'],
+ ['März / Apr. 2025','DFB-A-Team','Erste Nominierung und Debüt gegen Schottland.'],
+ ['Juli 2025','Europameisterschaft','Zwei K.-o.-Spiele; UEFA-Elf des Turniers.'],
+ ['April 2026','Champions League','Ausgleich gegen Barcelona im Halbfinal-Hinspiel.']
+ ],
+ Minge:[
+ ['2015','SC Freiburg','Bundesliga-Debüt mit 16 Jahren.'],
+ ['2017','DFB-Nachwuchs','U19-Kapitänin und Fritz-Walter-Medaille in Silber.'],
+ ['2021','Polizeiausbildung','Ausbildung abgeschlossen; Streifendienst in Freiburg.'],
+ ['2022','Polizei-Europameisterschaft','Europameistertitel mit der deutschen Polizeiauswahl.'],
+ ['Feb. 2023','DFB-A-Team','Debüt in der A-Nationalmannschaft.'],
+ ['2024','Olympia und VfL Wolfsburg','Bronze in Paris und Wechsel nach Wolfsburg.'],
+ ['2025','DFB-A-Team','Übernahme der Kapitänsbinde bei der EM.'],
+ ['2026','VfL Wolfsburg','Kapitäninnen-Duo mit Svenja Huth.']
+ ],
+ Schertenleib:[
+ ['Nachwuchs','FC Wädenswil / FC Zürich','Erste fussballerische Stationen.'],
+ ['Bis Juni 2024','Grasshoppers','Entwicklung in der Schweiz, bereits A-Nationalspielerin vor dem Wechsel.'],
+ ['Juni 2024','FC Barcelona','Wechsel nach Spanien mit 17 Jahren.'],
+ ['Nov. 2024','Profidebüt','Gegen Eibar für Alexia Putellas eingewechselt.'],
+ ['Sommer 2025','Erste Mannschaft','Fester Bestandteil des Profikaders.'],
+ ['2025/26','Champions League','Titelgewinn mit Barcelona.']
+ ]
+};
+function careerTimeline(id){
+ const title=id==='Minge'?'Sport und Verantwortung':'Stationen auf einen Blick';
+ return '<figure class="score-figure career-figure"><small>Karriere in Etappen</small><h3>'+title+'</h3><ol class="career-timeline">'+careerSteps[id].map(([y,t,d])=>'<li><span class="career-date">'+nEsc(y)+'</span><div class="career-event"><strong>'+nEsc(t)+'</strong><span>'+nEsc(d)+'</span></div></li>').join('')+'</ol><figcaption>Ausgewählte Stationen · zeitlich geordnet · Stand Dezember 2026. Quellen im Rechercheanhang.</figcaption></figure>';
+}
+const storyBeforeTimeline=story;
+story=function(id){
+ storyBeforeTimeline(id);
+ if(!careerSteps[id])return;
+ const art=main.querySelector('.editorial');if(!art)return;
+ const old=art.querySelector('.career-track');
+ if(old)old.closest('figure')?.remove();
+ const heading=art.querySelector(':scope > h2');
+ if(heading){
+  // Ältere Porträts: Stationen-Absätze werden in die Zeitleiste integriert.
+  if(['Sina','Chantal','Potsi'].includes(id)){let p=heading.nextElementSibling;while(p?.matches('p.article-bullet')){const next=p.nextElementSibling;p.remove();p=next}}
+  heading.insertAdjacentHTML('afterend',careerTimeline(id));
+ }
+};
+window.onhashchange=render;render();

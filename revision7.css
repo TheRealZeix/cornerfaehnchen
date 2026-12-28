@@ -37,3 +37,17 @@
 .speed-number{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
 .speed-scale{display:flex;justify-content:space-between;color:#526350;font-size:11px;margin-left:35%;margin-right:85px}
 @media(max-width:480px){.speed-row{grid-template-columns:98px minmax(45px,1fr) 67px;gap:6px}.speed-name,.speed-number{font-size:12px}.speed-name span{font-size:10px}.speed-scale{margin-left:104px;margin-right:73px}}
+
+/* Laufbahn: grosszügig gesetzte Datumsleiste, ohne gleich breite Textkacheln. */
+.career-figure{padding:clamp(16px,3vw,26px)}
+.career-timeline{list-style:none;padding:0;margin:22px 0 6px;display:grid;gap:0}
+.career-timeline li{display:grid;grid-template-columns:minmax(88px,122px) minmax(0,1fr);gap:0;min-height:68px;position:relative}
+.career-date{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;color:#254936;line-height:1.35;text-align:right;padding:5px 21px 20px 0;overflow-wrap:normal}
+.career-event{position:relative;border-left:2px solid #b2c9aa;padding:3px 0 18px 23px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.career-event:before{content:'';position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:#528862;box-shadow:0 0 0 3px #f0f3ed}
+.career-event strong{font-size:17px;line-height:1.35;font-weight:650;color:#202824;overflow-wrap:anywhere}
+.career-event span{font-size:14px;line-height:1.4;color:#526350;overflow-wrap:anywhere}
+.career-timeline li:last-child{min-height:0}
+.career-timeline li:last-child .career-event{padding-bottom:0;border-left-color:transparent}
+.career-timeline li:last-child .career-date{padding-bottom:0}
+@media(max-width:480px){.career-timeline li{grid-template-columns:80px minmax(0,1fr);min-height:64px}.career-date{font-size:12px;padding-right:12px}.career-event{padding-left:15px}.career-event strong{font-size:15px}.career-event span{font-size:13px}}
