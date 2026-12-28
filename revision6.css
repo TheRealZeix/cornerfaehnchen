@@ -11,3 +11,6 @@
 .kit-alternate-link{text-decoration:underline;text-underline-offset:3px;font-weight:650;overflow-wrap:anywhere}
 .kit-design-badge{display:block;width:fit-content;margin:8px 0 0;background:#eee9dc;border:1px solid #d0c4a9;border-radius:6px;color:#564727;font-size:11px;line-height:1.25;font-weight:650;padding:4px 7px;max-width:100%;white-space:normal}
 @media(max-width:540px){.kit-redaktion{gap:18px;margin:20px 0}.kit-editorial-section p,.kit-alternate-note p{font-size:15px}.kit-alternate-note{padding:13px}.kit-design-badge{font-size:10px}}
+
+/* Fotos auf langen Detailseiten oben mit der Überschrift ausrichten. */
+.split:has(.kit-redaktion){align-items:start}
