@@ -1,0 +1,44 @@
+/* Version 4: Stapel unmittelbar sichtbar, Lesefluss für redaktionelle Inhalte. */
+.album-v4{min-height:0;padding:clamp(22px,3.6vw,48px)}
+.album-layout{display:grid;grid-template-columns:minmax(250px,390px) 1fr;gap:clamp(36px,6vw,95px);align-items:center;max-width:1070px;margin:auto;width:100%;padding:22px 12px 15px}
+.album-stack{min-width:0;max-width:390px;margin:auto;width:100%}
+.album-v4 #player{max-width:290px;margin:10px auto 0}
+.album-v4 .card img,.album-v4 .portrait-placeholder{aspect-ratio:1.14;object-fit:cover}
+.album-v4 .card strong{font-size:clamp(21px,2.2vw,28px);gap:5px}
+.album-v4 .card i{flex-shrink:0;font-size:36px}
+.album-v4 .card b{font-size:11px}
+.card.c2{background:linear-gradient(115deg,#6d1a29 65%,#c75b66 65%)}
+.portrait-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#eee8de;color:#746f65;border-radius:7px;margin:12px 0;min-height:165px}
+.portrait-placeholder svg{width:44%;max-width:100px;opacity:.75}
+.portrait-placeholder span{font-size:13px;font-weight:600;letter-spacing:0}
+.profile-placeholder{max-width:330px;margin:22px auto}
+.profile-placeholder .portrait-placeholder{min-height:200px}
+#album-controls .controls{justify-content:center;margin:24px 0 10px}
+.album-dots{display:flex;gap:10px;justify-content:center}
+.album-dot{width:11px;height:11px;border:1px solid #6e6b5c;background:#ffffffa0;padding:0}
+.album-dot[aria-pressed=true]{background:#254936}
+#bio h2{font-size:clamp(35px,4vw,61px);margin:12px 0 18px}
+#bio p{margin:12px 0;font-size:18px;line-height:1.55}
+#bio .album-stats{font-size:15px;margin:18px 0}
+#bio .pill{background:#30483b;color:#fff}
+.editorial .article-kicker{margin-top:26px}
+.editorial h1{margin:12px 0 20px}
+.article-meta{font-weight:600;color:#4f6155;font-size:16px!important;margin:8px 0!important}
+.byline{font-size:13px!important;color:#636c60;margin:12px 0 24px!important}
+.editorial .article-source,.article-source,.research a{color:#315b42;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.article-bullet{padding-left:20px;border-left:2px solid #b9c8b8}
+.research{margin:40px 0;padding:16px 20px;border-radius:12px;background:#edf0e9;border:1px solid #cad5c6}
+.research summary{cursor:pointer;font-weight:650;font-size:17px}
+.research h2{font-size:24px;margin-top:30px}
+.research p{font-size:15px}
+.article-table{overflow-x:auto;max-width:100%;margin:18px 0}
+.article-table table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.article-table th,.article-table td{border:1px solid #cbd2c4;padding:8px;vertical-align:top}
+.article-table th{background:#dce7da}
+.concept-detail.article h2,.concept-detail article h2{font-size:27px;margin-top:22px}
+@media(max-width:760px){.album-layout{grid-template-columns:1fr;padding:14px 6px 8px;gap:16px}.album-v4 #player{max-width:min(76vw,270px)}#bio h2{font-size:34px}#bio p{font-size:16px}#bio .album-stats{font-size:14px}.album-v4 .room-heading p{margin-bottom:2px}.album-v4 .card strong{font-size:23px}.album-v4 .card i{font-size:30px}.research{padding:14px}.article-table table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#player *{transition:none!important}}
+
+.privacy h1,.privacy a,.privacy p{overflow-wrap:anywhere}.privacy .more{white-space:normal;max-width:100%}
+
+.home-ai-label{position:absolute;top:10px;right:10px;font-size:11px;font-weight:650;background:#f7f1e5;color:#26352b;padding:4px 8px;border-radius:5px}
