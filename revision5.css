@@ -1,0 +1,43 @@
+/* V5 – Satz, Tabellen und Visualisierungen */
+.editorial,.editorial p,.editorial td,.editorial li,.research p{font-family:inherit;font-weight:400}
+.editorial p{line-height:1.7}
+.editorial p strong,.editorial td strong{font-weight:650}
+.editorial .article-meta{font-weight:600}
+.article-table table{font-variant-numeric:tabular-nums;font-family:inherit}
+.article-table th{text-align:left;font-weight:650}
+.article-table td[data-align="right"],.article-table th[data-align="right"]{text-align:right;white-space:nowrap}
+.article-table td[data-align="center"],.article-table th[data-align="center"]{text-align:center;white-space:nowrap}
+.article-table tbody tr:nth-child(even){background:#f1f4ee}
+.card strong{font-family:inherit;font-weight:750}
+.wueck-photo img{max-height:480px;object-fit:contain}
+.photo-license{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.analysis-card-wrap{display:flex;flex-direction:column;gap:6px;flex:0 0 calc((100% - 20px)/2);min-width:0;scroll-snap-align:start}
+.analysis-card-wrap .analysis-card{flex:1 1 auto;width:100%}
+.analysis-card-wrap .tile-photo-credit{font-size:11px;line-height:1.4;margin:0;color:#d9e5dc;padding:0 6px 3px}
+.analysis-card .trainer-tile-photo{object-position:50% 42%}
+.external-photo-note{border-left:3px solid #728b69;padding:4px 14px}
+.tactic-figure,.score-figure{margin:30px 0;padding:18px;background:#f0f3ed;border:1px solid #cdd8c9;border-radius:14px;break-inside:avoid}
+.tactic-heading{margin-bottom:14px}
+.tactic-heading h3,.score-figure h3{font-size:24px;line-height:1.15;letter-spacing:-.025em;margin:8px 0 0;font-weight:650}
+.tactic-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tactic-panel{min-width:0;padding:10px;border-radius:10px;background:#e3ebe0;border:1px solid #cbd8c7}
+.tactic-panel h3{font-size:17px;line-height:1.2;margin:6px 0 8px;letter-spacing:-.02em}
+.tactic-minute{font-size:11px;letter-spacing:.1em;font-weight:700;color:#3d5c42}
+.tactic-pitch{display:block;width:100%;height:auto;border-radius:10px;font-family:inherit;overflow:visible}
+.editorial .tactic-panel p{font-size:14px;line-height:1.45;margin:8px 0 1px;color:#38513c}
+.tactic-legend{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:11px;margin:12px 0 7px;color:#40543d}
+.tactic-legend span{display:flex;align-items:center;gap:5px}
+.tactic-legend i{width:12px;height:12px;display:block;border-radius:50%;background:#ddf3b0;border:1px solid #527850}
+.tactic-legend i.legend-opponent{background:#e3ad58;border-color:#9d6e20}
+.tactic-legend i.legend-line,.tactic-legend i.legend-run{height:0;width:19px;background:none;border:0;border-top:2px solid #486342;border-radius:0}
+.tactic-legend i.legend-run{border-top:2px dashed #9f711d}
+.tactic-figure figcaption,.score-figure figcaption{font-size:12px;line-height:1.5;color:#526350;margin-top:12px}
+.score-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:17px 0 6px}
+.score-node{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;background:#e0e9dc;border:1px solid #b9cdb5;border-radius:8px}
+.score-node.zh{background:#e5eaf0;border-color:#bac5d3}
+.score-node span{font-size:12px;line-height:1.2;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.score-node b{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
+@media(max-width:940px){.analysis-card-wrap{flex-basis:76%}}
+@media(max-width:540px){.analysis-card-wrap{flex-basis:88%}.tactic-figure,.score-figure{padding:12px}.tactic-panel{padding:7px}.tactic-heading h3,.score-figure h3{font-size:21px}.score-track{gap:3px}.score-node{padding:8px 1px}.score-node span{font-size:9px}.score-node b{font-size:19px}}
+
+.licensed-card{cursor:pointer}.licensed-card .trainer-open{display:block}.licensed-card img{object-position:center 42%}.analysis-card .tile-photo-credit{font-size:11px;line-height:1.4;margin:6px 0 0;color:#d9e5dc}.licensed-card .trainer-open small{margin-top:16px}.licensed-card .photo-license:hover{color:#fff}

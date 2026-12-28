@@ -1,0 +1,3 @@
+# Bildnachweise
+
+- **bilder/wueck-stp0361.jpg** – Steffen Prößdorf, [Wikimedia Commons: Deutschland – Österreich, STP 0361, 25.02.2025](https://commons.wikimedia.org/wiki/File:2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0361.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Verkleinerte Webfassung (1280 px, Wikimedia); in der Übersichts-Kachel per CSS dargestellter Ausschnitt. Das einzelne Foto bleibt unter CC BY-SA 4.0. Die Lizenz gilt nicht für die übrigen Inhalte.
