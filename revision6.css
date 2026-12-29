@@ -19,3 +19,5 @@
 .album-v4 .card.c2 img{aspect-ratio:1500/998;height:auto;object-fit:contain;background:transparent}
 .potsi-photo img{height:auto;max-height:none;aspect-ratio:1500/998;object-fit:contain;background:transparent}
 .design-tile .tile-copy small{white-space:normal;line-height:1.35}
+/* Ein einheitlicher Querformat-Rahmen für die neue Flachlage-Fotografie; alte Hochformate bleiben vollständig sichtbar. */
+.grid .shirt{aspect-ratio:1.08;background:#f2f1ed}.grid .shirt img{width:100%;height:100%;object-fit:contain}.split:has(.kit-redaktion) .display:has(img[src*="v=20261229b"]){height:auto;aspect-ratio:1.08;background:#f2f1ed}.split:has(.kit-redaktion) .display:has(img[src*="v=20261229b"]) img{height:100%;width:100%;object-fit:contain}
