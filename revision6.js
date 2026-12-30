@@ -41,11 +41,11 @@ function editorialSection(title, value, sources, className='') {
   return section;
 }
 const designStudyLabels={
-  'dfb-2018-h':'Inoffizielle Designstudie 2018 – historischer Vergleich',
-  'dfb-2022-w':'Inoffizielle Designstudie 2022 – Frauen',
-  'dfb-2022-m':'Inoffizielle Designstudie 2022 – Männer',
-  'potsi':'Inoffizielle Designstudie – Kassandra Potsi',
-  'scotland':'Inoffizielle Designstudie – Schottland'
+  'dfb-2018-h':'Inoffizielle Designstudie · 2018 · Historischer Vergleich',
+  'dfb-2022-w':'Inoffizielle Designstudie · 2022 · Frauen',
+  'dfb-2022-m':'Inoffizielle Designstudie · 2022 · Männer',
+  'potsi':'Inoffizielle Designstudie · Kassandra Potsi',
+  'scotland':'Inoffizielle Designstudie · Schottland'
 };
 const studyLabel = id => designStudyLabels[id] || 'Inoffizielle Designstudie';
 function explicitKitAlternatives(k) {
@@ -62,11 +62,11 @@ function explicitKitAlternatives(k) {
 }
 const agreedKitAlternativeLinks={
   'de-w-22-h':[
-    {id:'dfb-2022-w',label:'Alternativentwurf 2022 · Frauen-EM',note:'Eigener Jubiläumsentwurf als Gegenüberstellung zum offiziellen Heimtrikot der EM 2022.',explicit:true}
+    {id:'dfb-2022-w',label:studyLabel('dfb-2022-w'),note:'Eigener Jubiläumsentwurf als Gegenüberstellung zum offiziellen Heimtrikot der EM 2022.',explicit:true}
   ],
   'de-w-23-h':[
-    {id:'dfb-2018-h',label:'Historischer Vergleich: Entwurf 2018',note:'Der Entwurf von 2018 interpretiert die Anfänge von 1908 und dient hier zum Vergleich mit dem späteren gemeinsamen Design von 2022/23, nicht als offizielles Trikot von 2018.',explicit:true},
-    {id:'dfb-2022-w',label:'Alternativentwurf 2022 · Frauen',note:'Eigener Jubiläumsentwurf im Vergleich zum später eingeführten gemeinsamen Heimdesign, das die Frauen bei der WM 2023 trugen.',explicit:true}
+    {id:'dfb-2018-h',label:studyLabel('dfb-2018-h'),note:'Der Entwurf von 2018 interpretiert die Anfänge von 1908 und dient hier zum Vergleich mit dem späteren gemeinsamen Design von 2022/23, nicht als offizielles Trikot von 2018.',explicit:true},
+    {id:'dfb-2022-w',label:studyLabel('dfb-2022-w'),note:'Eigener Jubiläumsentwurf im Vergleich zum später eingeführten gemeinsamen Heimdesign, das die Frauen bei der WM 2023 trugen.',explicit:true}
   ]
 };
 function alternativeHasExplicitMapping(id) {
@@ -76,10 +76,10 @@ function kitAlternatives(k) {
   const explicit = explicitKitAlternatives(k);
   const agreed = (agreedKitAlternativeLinks[k.id]||[]).filter(a=>!explicit.some(b=>b.id===a.id));
   const prior = alternatives.filter(a=>a.related===k.id && !alternativeHasExplicitMapping(a.id)).map(a=>({
-    id:a.id, label:'Alternativentwurf '+a.year+' – Bezug noch offen',
+    id:a.id, label:studyLabel(a.id)+' · Bezug offen',
     note:'Eigener Entwurf von '+a.year+'. Bezug zum konkreten Modell noch zu bestätigen.', explicit:false
   }));
-  return [...explicit,...agreed,...prior].map(a=>({...a,label:studyLabel(a.id)+(a.explicit?"":" – Bezug offen")}));
+  return [...explicit,...agreed,...prior].map(a=>({...a,label:studyLabel(a.id)+(a.explicit?"":" · Bezug offen")}));
 }
 function kitAlternateLink(k, relation) {
   const a=editorialEl('a','kit-alternate-link',relation.label+' ↗');a.href='#labor/'+relation.id;
@@ -132,7 +132,7 @@ detail = function(k) {
   oldNotes.forEach(note=>note.remove());
   if (relations.length) {
     const box=editorialEl('section','kit-alternate-note');
-    box.append(editorialEl('h2','','Designlabor: Alternativentwürfe'));
+    box.append(editorialEl('h2','','Designlabor · Inoffizielle Designstudien'));
     for (const relation of relations) {
       const p=editorialEl('p');
       p.append(kitAlternateLink(k,relation));
@@ -210,7 +210,7 @@ lab = function() {
       else article.insertBefore(section,article.querySelector('a[href="#sammlung"]'));
     }
     const outdated=Array.from(article.children).find(el=>el.tagName==='P'&&el.textContent==='Das passende Original ist in dieser lokalen Vorschau noch nicht abgebildet.');
-    if(outdated&&id==='dfb-2022-m')outdated.textContent='Das offizielle Männer-Heimtrikot 2022 ist auf Cornerfähnchen noch nicht dokumentiert.';
+    if(outdated&&['dfb-2018-h','dfb-2022-m'].includes(id))outdated.textContent='Das offizielle Heimtrikot '+alternative.year+' der Männer ist in der Sammlung noch nicht dokumentiert.';
   }
   const mapped=kits.flatMap(k=>kitAlternatives(k).filter(a=>a.id===id).map(a=>({k,a})));
   if(!mapped.length)return;
@@ -281,7 +281,7 @@ story=function(n){
     main.querySelector('.editorial-photo')?.classList.add('potsi-photo');
   }
   if(n==='FCSG'){
-    const figure=(img,alt,caption)=>fig(img,alt,caption+' · Foto: Lars Bärtschi');
+    const figure=(img,alt,caption)=>fig(img,alt,caption+' · Eigene Aufnahme');
     const a=figure('fcsg-fcz-20261114-strafraum','Spielerinnen beider Teams im dicht besetzten Strafraum','FCSG – FC Zürich, Lidl Arena Wil, 14. November 2026. Viele Spielerinnen auf engem Raum.');
     const b=figure('fcsg-fcz-20261114-torraum','Hoher Ball und Spielerinnen im Torraum','FCSG – FC Zürich, Lidl Arena Wil, 14. November 2026. Gedränge vor dem Tor. Keine Zuordnung zu einem bestimmten Treffer.');
     afterText('Gegen Zürich in Wil',a);
@@ -301,7 +301,7 @@ lab=function(){
     section.querySelector('.concept-img').innerHTML=
       '<figure>'+photo('entwurf-schottland-heim','Dunkelblaues Heimtrikot mit Highlands-Motiv')+'<figcaption>Heim · Spirit of the Highlands</figcaption></figure>'+
       '<figure>'+photo('entwurf-schottland-away','Stahlgraues Auswärtstrikot mit Werft- und Schiffsmotiv')+'<figcaption>Auswärts · Steel of the Clyde</figcaption></figure>'+
-      '<span class="asset-label detail-credit">KI-Visualisierungen · inoffizielle eigene Entwürfe</span>';
+      '<span class="asset-label detail-credit">KI-Visualisierungen · Inoffizielle Designstudie</span>';
     const article=section.querySelector('article');
     article.querySelector('h1').textContent='Scotland – Two Sides of a Nation';
     for(const p of article.querySelectorAll(':scope > p')){
@@ -314,4 +314,48 @@ lab=function(){
     if(tile){tile.classList.add('scotland-tile-images');tile.insertAdjacentHTML('beforeend',photo('entwurf-schottland-away','Steel of the Clyde · Auswärts'));}
   }
 };
+window.onhashchange=render;render();
+// Einheitlicher Rechercheanhang für Sammlung und Designlabor.
+function standardResearch(article){
+  if(!article)return;
+  const groups=[];
+  for(const s of article.querySelectorAll('.kit-editorial-section')){
+    const list=s.querySelector('.kit-sources');
+    if(list){groups.push([s.querySelector('h2')?.textContent||'Quellen',list]);s.querySelector('.kit-sources-heading')?.remove();}
+  }
+  for(const p of article.querySelectorAll(':scope > p:has(a.source)')){
+    const list=editorialEl('ul','kit-sources');
+    for(const a of p.querySelectorAll('a.source')){const li=editorialEl('li');li.append(a);list.append(li)}
+    if(list.children.length)groups.push(['Quellen zum Trikot',list]);p.remove();
+  }
+  if(!groups.length)return;
+  const section=editorialEl('details','research kit-research');
+  section.append(editorialEl('summary','','Recherche, Quellen und Datengrundlage'));
+  for(const [title,list] of groups){section.append(editorialEl('h3','',title),list);}
+  article.append(section);
+}
+const consistencyDetail=detail;
+detail=function(k){
+  consistencyDetail(k);
+  const article=main.querySelector('.split article');
+  if(!article)return;
+  for(const el of [...article.children]){
+    if(el.matches('small')&&el.textContent.startsWith('Design-ID / '))el.remove();
+    if(el.matches('p')&&el.textContent.includes('Die Galerie zeigt beide Seiten des Exemplars aus der Sammlung.'))el.remove();
+  }
+  if(!editorialParagraphs(editorialEntry(k).designHistory).length&&k.copy){
+    const p=[...article.children].find(el=>el.matches('p')&&el.textContent===k.copy);
+    if(p)p.before(editorialEl('h2','kit-overview-heading','Zum Trikot'));
+  }
+  standardResearch(article);
+};
+const consistencyLab=lab;
+lab=function(){
+ consistencyLab();
+ const article=main.querySelector('.concept-detail article');
+ if(article)standardResearch(article);
+ else {const row=main.querySelector('.rail-head small');if(row)row.textContent='Inoffizielle Designstudien';}
+};
+const consistencyResults=results;
+results=function(){consistencyResults();const label=main.querySelector('.timeline-alt small');if(label)label.textContent='Inoffizielle Designstudien';};
 window.onhashchange=render;render();
