@@ -44,7 +44,8 @@ const designStudyLabels={
   'dfb-2018-h':'Inoffizielle Designstudie 2018 – historischer Vergleich',
   'dfb-2022-w':'Inoffizielle Designstudie 2022 – Frauen',
   'dfb-2022-m':'Inoffizielle Designstudie 2022 – Männer',
-  'potsi':'Inoffizielle Designstudie – Kassandra Potsi'
+  'potsi':'Inoffizielle Designstudie – Kassandra Potsi',
+  'scotland':'Inoffizielle Designstudie – Schottland'
 };
 const studyLabel = id => designStudyLabels[id] || 'Inoffizielle Designstudie';
 function explicitKitAlternatives(k) {
@@ -160,6 +161,18 @@ const designStudySources={
   ]
 };
 const designStudyText={
+  'scotland':{
+    paragraphs:[
+      'Schottland gehört neben Deutschland und der Schweiz zu den Nationalmannschaften, mit denen ich mich verbunden fühle. Dunkelblau ist für mich eine hervorragende Grundfarbe, doch die bisherigen Trikots nutzen das gestalterische Potenzial des Landes aus meiner Sicht zu wenig. Eine Kollektion sollte nicht nur eine Flagge oder ein Wappen zeigen, sondern auch die Geschichte und die unterschiedlichen Facetten Schottlands erzählen.',
+      'Spirit of the Highlands (Heim): Tiefes Nachtblau, ein Nebelverlauf mit Bergsilhouetten, einem Loch und einer Burg sowie ein subtil strukturiertes Gewebe greifen die Landschaft der Highlands auf. Heidekrautviolett an Kragen und Ärmeln sowie Tartan auf der Krageninnenseite setzen kulturelle Akzente. Die Stimmung soll mystisch und elegant sein, ohne dass das Trikot wie ein Souvenir wirkt.',
+      'Steel of the Clyde (Auswärts): Schottland besteht nicht nur aus Highlands und Burgen. Glasgow und Clydebank waren durch Industrie, Schiffbau und die Arbeiterbewegung geprägt. Stahlgrau, eine technische Konstruktionszeichnung mit Werftkran und Schiffsrumpf, angedeutete Nieten und kupferfarbene Linien nehmen diese industrielle Geschichte auf. Der Entwurf erinnert auch an die Menschen, die in den Werften und Fabriken arbeiteten.',
+      'Zusammen bilden die beiden Trikots eine Kollektion: Landschaft und kulturelle Tradition auf der einen, industrielle und gesellschaftliche Geschichte auf der anderen Seite. Die Entwürfe sind eine persönliche Interpretation, keine offiziellen Modelle des schottischen Fussballverbands.'
+    ],
+    sources:[
+      {label:'Historic Environment Scotland – Ehemalige John Brown Shipyard und Titan Crane in Clydebank',url:'https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CLB22993'},
+      {label:'Historic Environment Scotland – Singer-Fabrik und Red Clydeside',url:'https://blog.historicenvironment.scot/2020/06/sew-on-and-sew-forth/'}
+    ]
+  },
   'dfb-2018-h':{
     paragraphs:[
       '110 Jahre nach dem ersten Länderspiel der deutschen Nationalmannschaft 1908 wäre ein Rückblick in die Frühzeit ein reizvolles Thema für ein Heimtrikot gewesen. Der DFB verweist in seinem historischen Rückblick auf eine schriftliche Beschreibung der damaligen Spielkleidung: eine karminrote Weste mit weissen Ärmeln. Farbaufnahmen, die den exakten historischen Farbton belegen, existieren nicht.',
@@ -273,6 +286,32 @@ story=function(n){
     const b=figure('fcsg-fcz-20261114-torraum','Hoher Ball und Spielerinnen im Torraum','FCSG – FC Zürich, Lidl Arena Wil, 14. November 2026. Gedränge vor dem Tor. Keine Zuordnung zu einem bestimmten Treffer.');
     afterText('Gegen Zürich in Wil',a);
     afterText('Vom 3:3 ist mir vor allem',b);
+  }
+};
+window.onhashchange=render;render();
+
+// Schottland: eine gemeinsame Studie mit zwei Entwürfen.
+const labBeforeScotland=lab;
+lab=function(){
+  labBeforeScotland();
+  const id=location.hash.split('/')[1];
+  if(id==='scotland'){
+    const section=main.querySelector('.concept-detail');
+    section.classList.add('scotland-study');
+    section.querySelector('.concept-img').innerHTML=
+      '<figure>'+photo('entwurf-schottland-heim','Dunkelblaues Heimtrikot mit Highlands-Motiv')+'<figcaption>Heim · Spirit of the Highlands</figcaption></figure>'+
+      '<figure>'+photo('entwurf-schottland-away','Stahlgraues Auswärtstrikot mit Werft- und Schiffsmotiv')+'<figcaption>Auswärts · Steel of the Clyde</figcaption></figure>'+
+      '<span class="asset-label detail-credit">KI-Visualisierungen · inoffizielle eigene Entwürfe</span>';
+    const article=section.querySelector('article');
+    article.querySelector('h1').textContent='Scotland – Two Sides of a Nation';
+    for(const p of article.querySelectorAll(':scope > p')){
+      if(p.textContent.startsWith('Das passende Original ist in dieser lokalen Vorschau'))p.remove();
+    }
+    const heading=article.querySelector('.kit-editorial-section h2');
+    if(heading)heading.textContent='Zwei Trikots, zwei Geschichten, eine Nation';
+  }else if(!id){
+    const tile=main.querySelector('.design-tile[href="#labor/scotland"] .tile-kit');
+    if(tile){tile.classList.add('scotland-tile-images');tile.insertAdjacentHTML('beforeend',photo('entwurf-schottland-away','Steel of the Clyde · Auswärts'));}
   }
 };
 window.onhashchange=render;render();

@@ -4,6 +4,7 @@ const alternatives=[
 {id:'dfb-2018-h',title:'DFB Herren',year:'2018',desc:'Alternativer Heimtrikot-Entwurf',img:'entwurf-2018',team:'DFB Herren'},
 {id:'dfb-2022-w',title:'DFB Frauen',year:'2022',desc:'Alternativer Heimtrikot-Entwurf',img:'entwurf-2022-frauen',team:'DFB Frauen',related:'de-w-23-h'},
 {id:'dfb-2022-m',title:'DFB Herren',year:'2022',desc:'Alternativer Heimtrikot-Entwurf',img:'entwurf-2022-herren',team:'DFB Herren'},
+{id:'scotland',title:'Schottland',year:'2026',desc:'Two Sides of a Nation · Heim & Auswärts',img:'entwurf-schottland-heim',team:'Schottland'},
 {id:'potsi',title:'FC Bayern · Kassandra Potsi',year:'Sonderentwurf',desc:'Individueller Trikotentwurf',img:'entwurf-potsi',team:'Vereine'}
 ];
 const playerImages={Sina:{head:'sina-header',caption:'FC St. Gallen – YB Frauen'},Chantal:{head:'chantal-header',caption:'Beim Eckball gegen GC Frauenfussball'}};

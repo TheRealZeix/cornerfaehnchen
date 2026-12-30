@@ -30,3 +30,5 @@
 - `bilder/kett-action.jpg`: [Franziska Kett / Lauren Davidson, DE–SCO 08.04.2025](https://commons.wikimedia.org/wiki/File:2025-04-08_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_Schottland_STP_2206.jpg), Steffen Prößdorf, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), verkleinert, nur redaktionelle Nutzung gemäss Akkreditierungshinweis.
 - `bilder/minge-action.jpg`: [Janina Minge, DE–AUT 25.02.2025](https://commons.wikimedia.org/wiki/File:2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0266.jpg), Steffen Prößdorf, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), verkleinert.
 - `bilder/schertenleib-warmup.jpg`: [End of warmup 2.png](https://commons.wikimedia.org/wiki/File:End_of_warmup_2.png), LHC88, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), verkleinert und in JPEG umgewandelt.
+
+- **bilder/entwurf-schottland-heim.jpg**, **bilder/entwurf-schottland-away.jpg** – eigene inoffizielle Designstudie von Lars Bärtschi, mit generativer KI visualisiert.
