@@ -2,7 +2,7 @@
 const wueckOrigin="https://commons.wikimedia.org/wiki/File:2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0361.jpg";
 const ccBySa="https://creativecommons.org/licenses/by-sa/4.0/";
 const wueckCredit='<a class="photo-license" href="'+wueckOrigin+'" target="_blank" rel="noopener noreferrer">Steffen Prößdorf / Wikimedia Commons</a> · <a class="photo-license" href="'+ccBySa+'" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>';
-const wueckFigure='<figure class="editorial-photo wueck-photo">'+photo('wueck-stp0361','Christian Wück bei Deutschland gegen Österreich am 25. Februar 2025')+'<figcaption>Christian Wück · Nations League, 25.02.2025. Bild: '+wueckCredit+' · verkleinerte Webfassung, kein inhaltlicher Eingriff.</figcaption></figure>';
+const wueckFigure='<figure class="editorial-photo wueck-photo">'+photo('wueck-stp0361','Christian Wück bei Deutschland gegen Österreich am 25. Februar 2025')+'<figcaption>Christian Wück · Nations League, 25.02.2025. Bild: '+wueckCredit+'.</figcaption></figure>';
 function alignArticleTables(){
  document.querySelectorAll('.article-table table').forEach(table=>{
    const rows=[...table.rows];if(rows.length<2)return;
@@ -50,9 +50,9 @@ function addFCSG(){
 const storyV4=story;
 story=function(n){storyV4(n);alignArticleTables();if(n==='Christian'){const f=main.querySelector('.editorial-photo');if(f)f.outerHTML=wueckFigure;addSweden();addJapan()}else if(n==='FCSG')addFCSG()};
 const cabinV4=cabin;
-cabin=function(){cabinV4();const original=main.querySelector('a[href="#text/Christian"]');if(original){const trainer=document.createElement('div');trainer.className='analysis-card licensed-card';trainer.innerHTML='<a class="trainer-open" href="#text/Christian">'+photo('wueck-stp0361','Christian Wück beim Länderspiel gegen Österreich')+'</a><p class="tile-photo-credit">Foto: '+wueckCredit+' · Webfassung / Ausschnitt</p><a class="trainer-open" href="#text/Christian">'+tag('DFB Frauen / Trainerporträt')+'<h2>Christian Wück ↗</h2></a>';trainer.addEventListener('click',e=>{if(!e.target.closest('a'))location.hash='text/Christian'});original.replaceWith(trainer)}};
+cabin=function(){cabinV4();const original=main.querySelector('a[href="#text/Christian"]');if(original){const trainer=document.createElement('div');trainer.className='analysis-card licensed-card';trainer.innerHTML='<a class="trainer-open" href="#text/Christian">'+photo('wueck-stp0361','Christian Wück beim Länderspiel gegen Österreich')+'</a><p class="tile-photo-credit">Foto: '+wueckCredit+' · Ausschnitt</p><a class="trainer-open" href="#text/Christian">'+tag('DFB Frauen / Trainerporträt')+'<h2>Christian Wück ↗</h2></a>';trainer.addEventListener('click',e=>{if(!e.target.closest('a'))location.hash='text/Christian'});original.replaceWith(trainer)}};
 const aboutV4=about;
-about=function(){aboutV4();const b=document.getElementById('bildnachweise');if(b)b.insertAdjacentHTML('beforeend','<div class="external-photo-note"><h3>Fremdbild: Christian Wück</h3><p>'+wueckCredit+'. Aufnahme vom 25. Februar 2025, verkleinerte Webfassung. Für die Kartenansicht wird der Bildausschnitt angepasst. Die Lizenz gilt für dieses Foto, nicht für die übrigen Texte, Fotos und den Aufbau von Cornerfähnchen.</p></div>')};
+about=function(){aboutV4();const b=document.getElementById('bildnachweise');if(b)b.insertAdjacentHTML('beforeend','<div class="external-photo-note"><h3>Fremdbild: Christian Wück</h3><p>'+wueckCredit+'. Aufnahme vom 25. Februar 2025. Ausschnitt in der Kartenansicht. Die Lizenz gilt für dieses Foto, nicht für die übrigen Texte, Fotos und den Aufbau von Cornerfähnchen.</p></div>')};
 const renderV4=render;
 render=function(){renderV4();alignArticleTables()};
 window.onhashchange=render;render();

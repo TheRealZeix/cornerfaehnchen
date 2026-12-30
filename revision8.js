@@ -113,9 +113,9 @@ window.onhashchange=render;render();
 
 /* Querformat-Aufmacher aus der Bildredaktion, Sammelkarten behalten die Porträtbilder. */
 const reportHeroes={
- Kett:['kett-action','Franziska Kett im Duell mit Lauren Davidson, Deutschland – Schottland, 8. April 2025.','Steffen Prößdorf','2025-04-08_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_Schottland_STP_2206.jpg','by-sa/4.0','Verkleinerte Webfassung; ausschliesslich redaktioneller Einsatz.'],
- Minge:['minge-action','Janina Minge im Nations-League-Spiel Deutschland – Österreich, 25. Februar 2025.','Steffen Prößdorf','2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0266.jpg','by-sa/4.0','Verkleinerte Webfassung.'],
- Schertenleib:['schertenleib-warmup','Sydney Schertenleib mit Mitspielerinnen beim Aufwärmen vor Chelsea – Barcelona, 27. April 2025.','LHC88','End_of_warmup_2.png','by/4.0','Verkleinerte und in JPEG umgewandelte Webfassung.']
+ Kett:['kett-action','Franziska Kett im Duell mit Lauren Davidson, Deutschland – Schottland, 8. April 2025.','Steffen Prößdorf','2025-04-08_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_Schottland_STP_2206.jpg','by-sa/4.0',''],
+ Minge:['minge-action','Janina Minge im Nations-League-Spiel Deutschland – Österreich, 25. Februar 2025.','Steffen Prößdorf','2025-02-25_Fussball,_UEFA_Women%27s_Nations_League,_Deutschland_-_%C3%96sterreich_STP_0266.jpg','by-sa/4.0',''],
+ Schertenleib:['schertenleib-warmup','Sydney Schertenleib mit Mitspielerinnen beim Aufwärmen vor Chelsea – Barcelona, 27. April 2025.','LHC88','End_of_warmup_2.png','by/4.0','']
 };
 const revisedAbout=about;
 about=function(){

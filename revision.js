@@ -6,7 +6,7 @@ const alternatives=[
 {id:'dfb-2022-m',title:'DFB Herren',year:'2022',desc:'Alternativer Heimtrikot-Entwurf',img:'entwurf-2022-herren',team:'DFB Herren'},
 {id:'potsi',title:'FC Bayern · Kassandra Potsi',year:'Sonderentwurf',desc:'Individueller Trikotentwurf',img:'entwurf-potsi',team:'Vereine'}
 ];
-const playerImages={Sina:{head:'sina-header',caption:'FC St. Gallen – YB Frauen · 31.10.2026 · Lidl Arena, Wil'},Chantal:{head:'chantal-header',caption:'Beim Eckball gegen GC Frauenfussball · 19.09.2026 · Berit Sitterstadion, St. Gallen'}};
+const playerImages={Sina:{head:'sina-header',caption:'FC St. Gallen – YB Frauen'},Chantal:{head:'chantal-header',caption:'Beim Eckball gegen GC Frauenfussball'}};
 function fig(n,alt,caption){return '<figure class="editorial-photo">'+photo(n,alt)+'<figcaption>'+caption+'</figcaption></figure>'}
 const baseHome=home;
 home=function(){baseHome();let tile=document.querySelector('.tiles a[href="#labor"] img');if(tile){tile.src=pic('flagship');tile.alt='';}let a=document.querySelector('.tiles a[href="#spielerinnen"] img');if(a){a.src=pic('album');a.alt='';}};
