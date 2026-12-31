@@ -37,3 +37,6 @@
 @media(min-width:700px){.report-multiple-grid>.report-chart:last-child:nth-child(odd){grid-column:1 / -1}.report-multiple-grid>.report-chart:last-child:nth-child(odd) .report-bar{grid-template-columns:minmax(100px,1fr) minmax(70px,2fr) minmax(60px,auto);font-size:14px}}
 
 .foreign-photo-list{padding-left:1.2rem;margin:12px 0}.foreign-photo-list li{padding:8px 0;line-height:1.55;overflow-wrap:anywhere}.foreign-photo-list li+li{border-top:1px solid #dce6d8}.foreign-photo-list strong{font-weight:650}
+
+/* Give headings breathing room before an immediately following article photograph. */
+.editorial > h2 + .editorial-photo, .editorial > h3 + .editorial-photo { margin-top: 24px; }
