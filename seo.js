@@ -28,7 +28,7 @@
       spielerinnen:['Spielerinnenporträts – Frauenfussball', 'Porträts von Spielerinnen, Karriere, Spielweise und taktische Analysen aus dem Frauenfussball.'],
       labor:['Designlabor – alternative Fussballtrikots', 'Inoffizielle Trikotentwürfe und alternative Designs mit historischen und kulturellen Gestaltungsideen, visuell mit KI ausgearbeitet.'],
       kabine:['Taktikkabine – Fussballanalysen', 'Analysen von Vereinen, Nationalmannschaften und Trainern mit taktischen Skizzen und dokumentierter Datengrundlage.'],
-      ueber:['Über Cornerfähnchen', 'Das unabhängige, private Fussballprojekt von Lars Bärtschi: redaktionelles Versprechen, Bildnachweise, Impressum und Datenschutz.']
+      ueber:['Über Cornerfähnchen', 'Mein unabhängiges, privates Fussballprojekt: redaktionelles Versprechen, Bildnachweise, Impressum und Datenschutz.']
     };
     if(page==='trikot'&&id){
       const k=kits.find(a=>a.id===id);
